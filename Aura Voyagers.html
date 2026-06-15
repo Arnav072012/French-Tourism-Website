@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Voyages Co. | Arunachal Pradesh</title>
+    <!-- Intégration des polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COULEURS ET CONFIGURATION --- */
+        :root {
+            --primary-green: #2b4326; /* Vert forêt de l'affiche */
+            --light-green: #8da47e;   /* Vert clair pour les détails */
+            --accent-yellow: #dcae1d;  /* Touche jaune pour le contraste */
+            --white: #ffffff;
+            --light-bg: #f4f6f3;
+            --text-dark: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .btn-book {
+            background-color: var(--primary-green);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-book:hover {
+            background-color: #1c2c19;
+            transform: scale(1.05);
+        }
+
+        /* --- SECTION HERO --- */
+        .hero {
+            margin-top: 80px;
+            min-height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)), url('https://i.imgur.com/VfpOw84.jpg') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light-green);
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Badge Certifié simulé */
+        .badge-certified {
+            background: white;
+            color: #0c4271;
+            border: 4px double #0c4271;
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            color: #f1f5ef;
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --- SECTION LES PILIERS (TEXTE VERT) --- */
+        .features-section {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .features-intro {
+            font-size: 1.8rem;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            position: relative;
+        }
+
+        .feature-card {
+            padding: 20px;
+            border-left: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .feature-card:first-child {
+            border-left: none;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #e0eae1;
+            text-align: justify;
+        }
+
+        /* --- SECTION LES OFFRES (MISE À JOUR AVEC IMAGE D'ARUNACHAL) --- */
+        .offers-section {
+            padding: 100px 20px;
+            /* Remplacement du fond gris par une image de rizières/vallées d'Arunachal Pradesh avec superposition */
+            background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=1920') no-repeat center center/cover;
+            background-attachment: fixed; /* Effet de parallaxe élégant */
+        }
+
+        .offers-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .offers-section h2 {
+            text-align: center;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .offers-section p.subtitle {
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.95); /* Fond blanc ultra-lisible pour le tableau */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 22px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            border-bottom: 1px solid #e1e8e0;
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(43, 67, 38, 0.04); /* Légère teinte verte de l'affiche alternée */
+        }
+
+        /* --- BANNIÈRE DE BAS DE PAGE (FESTIVAL) --- */
+        .festival-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1627894167381-8086202df67e?q=80&w=1920') no-repeat center center/cover;
+            min-height: 40vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .festival-content {
+            background: rgba(43, 67, 38, 0.85);
+            padding: 40px;
+            border-radius: 4px;
+            max-width: 600px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a2a17;
+            color: #d1ddd0;
+            padding: 60px 20px 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.5rem; }
+            .feature-card { border-left: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 30px; }
+            th, td { padding: 12px; font-size: 0.85rem; }
+            .offers-section { padding: 60px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">AURA VOYAGES CO.</div>
+            <ul class="nav-links">
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Nos Destinations</a></li>
+                <li><a href="#">Circuits Culturels</a></li>
+                <li><a href="#">Éco-Camping</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#" class="btn-book">Réserver Maintenant</a>
+        </div>
+    </header>
+
+    <!-- SECTION HERO (ACCUEIL) -->
+    <section class="hero">
+        <div class="badge-certified">
+            <span>★ ★ ★ ★ ★</span>
+            <strong>Certified</strong>
+            <span>Company</span>
+        </div>
+        <h1>ARUNACHAL PRADESH</h1>
+        <h2>La terre des montagnes soulevées par le soleil</h2>
+    </section>
+
+    <!-- SECTION LES PILIERS D'AVENTURE -->
+    <section class="features-section">
+        <p class="features-intro">Découvrez la nature, la culture et l’aventure !</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Explorez la Nature</h3>
+                <p>Évadez-vous loin du tumulte urbain. Traversez des vallées embrumées, des forêts subtropicales et campez au pied des sommets enneigés de l'Himalaya oriental.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Découvrez les Festivals</h3>
+                <p>Plongez au cœur d'une richesse culturelle unique. Rencontrez les tribus locales et vibrez au rythme des danses traditionnelles lors des festivals sacrés bouddhistes.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Le Paradis Vous Attend</h3>
+                <p>Une reconnexion spirituelle et physique totale. Que vous cherchiez la sérénité d'un monastère séculaire ou l'adrénaline d'un campement sauvage, l'aventure commence ici.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DES OFFRES AVEC IMAGE DE FOND (ARUNACHAL PRADESH) -->
+    <section class="offers-section">
+        <div class="offers-container">
+            <h2>Nos Formules de Voyage</h2>
+            <p class="subtitle">Des itinéraires d'exception conçus par nos experts certifiés.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Circuit</th>
+                        <th>Durée</th>
+                        <th>Inclus</th>
+                        <th>Tarif Base</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Aventure Sacrée & Trekking</strong></td>
+                        <td>7 Jours / 6 Nuits</td>
+                        <td>Guide local, matériel éco-responsable, repas traditionnels.</td>
+                        <td>À partir de 850 €</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Immersion Culturelle & Festivals</strong></td>
+                        <td>5 Jours / 4 Nuits</td>
+                        <td>Accès VIP festivals, nuits chez l'habitant, transport privé.</td>
+                        <td>À partir de 690 €</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L'Échappée Sauvage (Sur-mesure)</strong></td>
+                        <td>À la carte</td>
+                        <td>Hébergement en lodge premium, chauffeur, visites exclusives.</td>
+                        <td>Sur devis</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- BANNIÈRE FINALE TRADITIONNELLE -->
+    <section class="festival-banner">
+        <div class="festival-content">
+            <h3>Une Expérience Humaine Authentique</h3>
+            <p>Vivez la magie des grands rassemblements et des traditions ancestrales de l'Himalaya.</p>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE / FOOTER -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Aura Voyages Co.</h4>
+                <p>Votre partenaire de confiance certifié pour un tourisme durable, immersif et respectueux dans le Nord-Est de l'Inde.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact d'Urgence</h4>
+                <p>📞 <strong>No. 99.11.42.94.69</strong></p>
+                <p>✉️ info@auravoyages.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Suivez-nous</h4>
+                <p>Student Info: <strong>Arnav Bhandari 9G</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Voyages Co. - Entreprise Certifiée. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
